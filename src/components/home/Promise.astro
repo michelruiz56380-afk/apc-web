@@ -1,0 +1,13 @@
+---
+import site from '../../data/site.json';
+---
+<section class="block promise" aria-labelledby="t-pr">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#fff;margin-bottom:24px">Notre promesse</p>
+    <h2 id="t-pr" class="big" style="color:#fff">{site.promesse.map((p, i) => <span class="part" style={`--i:${i}`}>{i === site.promesse.length - 1 ? <em>{p}</em> : p}</span>)}</h2>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#bureaux">Parlons de votre activité</a>
+      <a class="btn btn-secondary" href="#espace-clients">Je suis déjà client</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import Icon from '../Icon.astro';
+import Ph from '../Ph.astro';
+---
+<section class="block team" id="equipe" aria-labelledby="t-te">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="ghost" aria-hidden="true">06</div><div class="chap-label"><span class="num">06</span><span class="eyebrow">L'équipe</span></div>
+      <h2 id="t-te">Une vingtaine de visages, et toujours un nom pour vous répondre.</h2>
+      <p style="margin-top:16px;max-width:48ch">Un cabinet à taille humaine, c'est un expert-comptable qui reste joignable et un interlocuteur dédié qui connaît votre métier.</p>
+      <p style="margin-top:16px"><Ph value="[À FOURNIR : portraits 4:5, prénoms, fonctions et autorisations de droit à l'image]" /></p>
+      <p style="margin-top:24px"><a class="btn btn-secondary" href="#equipe">Rencontrer l'équipe</a></p>
+    </div>
+    <div class="faces" aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <div class="face" style={`--i:${i}`}><Icon name="user" size={40} color="#1f6b80" /></div>)}</div>
+  </div>
+</section>

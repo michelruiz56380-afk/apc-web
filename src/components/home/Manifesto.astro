@@ -1,0 +1,12 @@
+---
+import site from '../../data/site.json';
+import Ph from '../Ph.astro';
+const quote = site.citationPresentation.split(' ');
+---
+<section class="manifesto" id="cabinet" aria-labelledby="t-man">
+  <div class="sticky"><div class="wrap">
+    <div class="ghost" aria-hidden="true">01</div><div class="chap-label"><span class="num">01</span><span class="eyebrow">Tout commence par une recommandation</span></div>
+    <h2 id="t-man" class="quote">{quote.map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{" "}</>)}</h2>
+    <p class="after">{site.textePresentation} <Ph value={site.phraseComplementaire} /></p>
+  </div></div>
+</section>

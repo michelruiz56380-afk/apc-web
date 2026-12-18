@@ -1,0 +1,12 @@
+---
+interface Props { inverse?: boolean; tag?: 'a' | 'p' }
+const { inverse = false, tag = 'a' } = Astro.props;
+const Tag = tag;
+---
+<Tag class="logo" href={tag === 'a' ? '/' : undefined} aria-label={tag === 'a' ? 'APC Expertise Comptable, accueil' : undefined} style={inverse ? 'color:#fff' : undefined}>
+  <svg class="mark" viewBox="0 0 132 52" aria-hidden="true" style={inverse ? 'color:#fff' : undefined}>
+    <path d="M2 50 L22 2 H32 L52 50 H41 L27 15 L13 50Z" fill="currentColor" />
+    <text x="50" y="48" font-family="Montserrat,sans-serif" font-weight="700" font-size="58" fill="currentColor" letter-spacing="-2">PC</text>
+  </svg>
+  <span>Expertise Comptable</span>
+</Tag>

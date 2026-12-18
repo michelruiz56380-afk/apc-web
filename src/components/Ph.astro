@@ -1,0 +1,7 @@
+---
+/** Affiche une valeur, ou un repère visible si elle est encore à fournir. */
+interface Props { value?: string | null }
+const { value } = Astro.props;
+const isPh = !value || /^\[(À FOURNIR|À CONFIRMER|N° À FOURNIR|ANNÉE)/.test(value);
+---
+{isPh ? <span class="ph">{value || '[À FOURNIR]'}</span> : <>{value}</>}

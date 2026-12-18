@@ -1,0 +1,6 @@
+[
+  { "label": "Le cabinet", "href": "/#cabinet" },
+  { "label": "Nos expertises", "href": "/#parcours" },
+  { "label": "L'équipe", "href": "/#equipe" },
+  { "label": "Nous contacter", "href": "/#bureaux" }
+]

@@ -1,0 +1,25 @@
+---
+import agences from '../../data/agences.json';
+import BretagneMap from '../BretagneMap.astro';
+import Ph from '../Ph.astro';
+---
+<section class="block offices" id="bureaux" aria-labelledby="t-of" style="background:var(--apc-grey-light)">
+  <div class="wrap">
+    <div>
+      <div class="ghost" aria-hidden="true">07</div><div class="chap-label reveal"><span class="num">07</span><span class="eyebrow">Deux bureaux près de chez vous</span></div>
+      <h2 id="t-of" class="reveal">Au nord de Rennes et dans le bassin malouin.</h2>
+      <BretagneMap />
+    </div>
+    <div class="reveal">
+      {agences.map((a) => (
+        <article class="ocard" id={`bureau-${a.id}`}>
+          <h3>{a.nom}</h3>
+          <p><Ph value={a.adresse} />, {a.codePostal} {a.ville}{a.aConfirmer && <> <span class="ph">[À CONFIRMER]</span></>}</p>
+          <p>Téléphone : <Ph value={a.telephone} /></p>
+          <p>E-mail : <Ph value={a.email} /></p>
+          <p>Horaires : <Ph value={a.horaires} /></p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

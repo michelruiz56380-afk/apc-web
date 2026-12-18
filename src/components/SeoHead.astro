@@ -1,0 +1,17 @@
+---
+import site from '../data/site.json';
+interface Props { title?: string; description: string }
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.nom}` : `${site.nom} | Expert-comptable à Saint-Grégoire et Dol-de-Bretagne`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.nom} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -1,0 +1,8 @@
+/* Charte APC — couleurs de l'ancien site et dérivés (§4.2), typographie Montserrat */
+:root{
+  --apc-blue:#3398b3; --apc-grey:#565960; --apc-blue-dark:#1f6b80; --apc-blue-deep:#0f3b47;
+  --apc-blue-light:#e8f4f7; --apc-grey-light:#f4f5f6; --ink:#1d2024; --white:#ffffff;
+  --f-title:"Montserrat",system-ui,sans-serif; --f-text:"Montserrat",system-ui,sans-serif;
+  --h1:clamp(40px,6vw,64px); --h2:clamp(28px,4vw,40px); --h3:clamp(20px,2vw,24px);
+  --wrap:1200px; --gut:24px;
+}

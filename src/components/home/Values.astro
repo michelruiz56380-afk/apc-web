@@ -1,0 +1,18 @@
+---
+import valeurs from '../../data/valeurs.json';
+import Icon from '../Icon.astro';
+---
+<section class="block values" aria-labelledby="t-va">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="ghost" aria-hidden="true">04</div><div class="chap-label"><span class="num">04</span><span class="eyebrow">Nos engagements</span></div>
+      <h2 id="t-va">Quatre valeurs que vous pouvez vérifier.</h2>
+    </div>
+    <div class="stack">{valeurs.map((v, i) => (
+      <article class="vcard" style={`--i:${i}`}>
+        <div class="ico"><Icon name={v.icone} size={32} color="#3398b3" /></div>
+        <div><h3>{v.nom}</h3><p>{v.texte}</p></div>
+      </article>
+    ))}</div>
+  </div>
+</section>
