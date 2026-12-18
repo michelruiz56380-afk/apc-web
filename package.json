@@ -1,0 +1,11 @@
+{
+  "name": "apc-web",
+  "private": true,
+  "description": "Site APC Expertise Comptable — prototype story scrolling",
+  "scripts": {
+    "build:proto": "python3 -I prototype/scripts/build.py"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.1"
+  }
+}

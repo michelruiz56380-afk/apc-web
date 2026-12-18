@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APC Expertise Comptable | Expert-comptable à Saint-Grégoire et Dol-de-Bretagne</title>
+<meta name="claude:search" content="Prototype de page d'accueil en story scrolling pour un cabinet d'expertise comptable. Le visiteur fait défiler sept chapitres animés : citation qui s'allume mot à mot, parcours horizontal des expertises, tableau de bord fictif qui se trace, valeurs en cartes empilées, carte de la Bretagne. Style éditorial bleu canard et blanc.">
+<meta name="description" content="APC Expertise Comptable, cabinet à taille humaine à Saint-Grégoire et Dol-de-Bretagne : comptabilité, paie, juridique et conseil pour les dirigeants de TPE et PME.">
+<style>
+{{FONTS}}
+:root{
+  --apc-blue:#3398b3; --apc-grey:#565960; --apc-blue-dark:#1f6b80; --apc-blue-deep:#0f3b47;
+  --apc-blue-light:#e8f4f7; --apc-grey-light:#f4f5f6; --ink:#1d2024; --white:#ffffff;
+  --f-title:"Montserrat",system-ui,sans-serif; --f-text:"Montserrat",system-ui,sans-serif;
+  --h1:clamp(40px,6vw,64px); --h2:clamp(28px,4vw,40px); --h3:clamp(20px,2vw,24px);
+  --wrap:1200px; --gut:24px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-text);font-size:clamp(17px,1.2vw,18px);line-height:1.6;color:var(--ink);background:var(--white);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-title);line-height:1.15;font-weight:700}
+h2{font-size:var(--h2);color:var(--apc-grey)}
+h3{font-size:var(--h3);color:var(--apc-grey);font-weight:600}
+a{color:var(--apc-blue-dark)}
+:focus-visible{outline:3px solid var(--apc-blue-dark);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--apc-blue-dark);color:#fff;padding:10px 16px;border-radius:999px;z-index:100}
+.skip:focus{left:8px}
+.eyebrow{font-family:var(--f-title);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--apc-blue-dark)}
+.ph{display:inline-block;background:var(--apc-grey-light);border:1px dashed var(--apc-grey);color:var(--apc-grey);font-size:15px;padding:2px 8px;border-radius:6px;font-family:var(--f-text);font-weight:500;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:500;text-decoration:none;transition:background .2s}
+.btn-primary{background:var(--apc-blue-dark);color:#fff}
+.btn-primary:hover{background:var(--apc-blue-deep)}
+.btn-secondary{border:2px solid var(--apc-blue-dark);color:var(--apc-blue-dark);background:#fff}
+.btn-secondary:hover{background:var(--apc-blue-light)}
+
+/* ---------- Bandeau prototype + en-tête ---------- */
+.proto{background:var(--apc-grey-light);color:var(--apc-grey);font-size:15px;text-align:center;padding:6px var(--gut)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--apc-grey-light)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--apc-grey);font-family:var(--f-title);font-weight:600;font-size:17px}
+.logo .mark{height:34px;width:auto;color:var(--apc-blue);flex:none}
+.logo b{font-weight:800;font-size:28px;color:var(--apc-blue);letter-spacing:.02em}
+nav.main ul{display:flex;gap:28px;list-style:none;padding:0}
+nav.main a{text-decoration:none;color:var(--apc-blue-dark);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:15px;padding:12px 0;display:inline-block}
+nav.main a:hover{color:var(--apc-blue-dark);text-decoration:underline}
+@media (max-width:900px){nav.main{display:none}}
+@media (max-width:480px){.logo span{font-size:14px}.logo .mark{height:34px;width:auto;color:var(--apc-blue);flex:none}
+.logo b{font-size:24px}header.site .btn{padding:10px 16px;font-size:15px}.dash .kpi strong{font-size:20px}.dash .kpis{gap:8px}}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--apc-blue);transform-origin:0 50%;transform:scaleX(0)}
+
+
+/* 0. Ouverture : zoom à travers le logo */
+.opening{display:none}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .opening{display:block;height:200vh;position:relative;z-index:5;view-timeline:--op block;margin-top:-72px;margin-bottom:-100svh;pointer-events:none}
+  .opening .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;background:var(--apc-blue-deep);overflow:hidden;
+    animation:stage-out linear both;animation-timeline:--op;animation-range:contain 55% contain 100%}
+  .opening .giant{width:min(56vw,520px);color:#fff;animation:zoom linear both;animation-timeline:--op;animation-range:contain 0% contain 90%;transform-origin:20.5% 82%}
+  .opening .hint{position:absolute;bottom:40px;color:#fff;font-weight:500;letter-spacing:.02em;animation:fadeout linear both;animation-timeline:--op;animation-range:contain 0% contain 15%}
+  .opening .tag{position:absolute;top:66%;color:#e8f4f7;font-size:clamp(18px,2vw,24px);font-weight:500;text-align:center;padding:0 24px;animation:fadeout linear both;animation-timeline:--op;animation-range:contain 5% contain 30%}
+  @keyframes zoom{to{transform:scale(14)}}
+  @keyframes stage-out{to{opacity:0;visibility:hidden}}
+}}
+
+/* ---------- Héro ---------- */
+.hero{position:relative;min-height:calc(100svh - 110px);display:grid;align-items:center;padding-block:48px;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:var(--h1);color:var(--apc-blue-deep);letter-spacing:-.01em}
+
+.hero .accroche{font-family:var(--f-title);font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--apc-grey);margin-top:20px;max-width:30ch;line-height:1.3}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .lieux{margin-top:28px;color:var(--apc-grey);font-size:15px;display:flex;gap:8px;align-items:center}
+.hero .lieux svg{flex:none}
+.hero-visual{position:relative;aspect-ratio:4/5;max-height:70svh;border-radius:12px;background:var(--apc-blue-light);display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}
+.hero-visual .rings{position:absolute;inset:-20%;width:140%;height:140%}
+.hero-visual .ph{position:relative}
+.scroll-cue{position:absolute;left:50%;bottom:20px;translate:-50% 0;color:var(--apc-grey);font-size:15px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue i{width:2px;height:36px;background:linear-gradient(var(--apc-blue),transparent);display:block}
+
+/* ---------- Chapitres ---------- */
+.chap-label{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.chap-label .num{font-family:var(--f-title);font-weight:800;color:var(--apc-blue);font-size:15px;border:2px solid var(--apc-blue);border-radius:999px;padding:2px 12px}
+section.block{padding-block:clamp(80px,12vw,160px)}
+
+/* 1. Recommandation : texte qui s'allume mot à mot */
+.manifesto{height:260vh;position:relative;view-timeline:--man block}
+.manifesto .sticky{position:sticky;top:72px;height:calc(100svh - 72px);display:grid;align-items:center}
+.quote{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,5.4vw,72px);line-height:1.12;color:var(--apc-blue-deep);border-left:4px solid var(--apc-blue);padding-left:clamp(16px,3vw,40px);max-width:18ch}
+.quote .w{display:inline}
+.manifesto .after{margin-top:32px;max-width:56ch;color:var(--apc-grey);font-size:clamp(18px,1.4vw,21px);padding-left:clamp(20px,3vw,44px)}
+
+/* 2. Le parcours du dirigeant : défilement horizontal */
+.journey{position:relative;height:480vh;background:var(--apc-blue-deep);color:#fff;view-timeline:--jr block}
+.journey .sticky{position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.journey .intro{padding-inline:var(--gut);max-width:var(--wrap);margin-inline:auto;width:100%}
+.journey h2{color:#fff}
+.journey .intro p{color:#e8f4f7;max-width:60ch;margin-top:12px}
+.track{display:flex;gap:28px;padding:40px var(--gut) 0;width:max-content}
+.step{width:min(78vw,420px);flex:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:28px;position:relative}
+.step .n{font-family:var(--f-title);font-weight:800;font-size:56px;line-height:1;color:var(--apc-blue)}
+.step h3{color:#fff;margin:12px 0 8px}
+.step p{color:#e8f4f7;font-size:17px}
+.step .tag{display:inline-block;margin-top:16px;font-size:15px;color:#fff;border-bottom:2px solid var(--apc-blue);text-decoration:none}
+.journey .rail{height:2px;background:rgba(255,255,255,.2);margin:32px var(--gut) 0;position:relative}
+.journey .rail::after{content:"";position:absolute;inset:0;background:var(--apc-blue);transform-origin:0 50%;transform:scaleX(var(--p,1))}
+
+/* 3. Pilotage : tableau de bord qui se dessine */
+.pilot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:900px){.pilot .wrap{grid-template-columns:1fr}}
+.pilot p.lead{margin-top:16px;color:var(--ink);max-width:48ch}
+.pilot ul{margin-top:20px;padding-left:0;list-style:none;display:grid;gap:10px}
+.pilot li{display:flex;gap:10px;align-items:flex-start}
+.pilot li svg{flex:none;margin-top:4px}
+.dash{background:#fff;border:1px solid var(--apc-grey-light);border-radius:12px;box-shadow:0 20px 50px rgba(15,59,71,.10);padding:24px;position:relative}
+.dash .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dash .fict{font-size:15px;color:var(--apc-grey);background:var(--apc-grey-light);padding:2px 10px;border-radius:999px}
+.dash .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.dash .kpi{background:var(--apc-blue-light);border-radius:10px;padding:12px}
+.dash .kpi small{display:block;color:var(--apc-grey);font-size:15px}
+.dash .kpi strong{font-family:var(--f-title);font-size:26px;color:var(--apc-blue-deep)}
+.dash svg.chart{width:100%;height:auto;display:block}
+.chart .line{fill:none;stroke:var(--apc-blue-dark);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart .line2{fill:none;stroke:var(--apc-grey);stroke-width:2;stroke-dasharray:6 6}
+.chart .area{fill:var(--apc-blue-light)}
+.legend{display:flex;gap:20px;font-size:15px;color:var(--apc-grey);margin-top:8px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.alert{position:absolute;right:-12px;bottom:-28px;max-width:290px;background:var(--apc-blue-deep);color:#fff;border-radius:12px;padding:14px 16px;display:flex;gap:12px;box-shadow:0 12px 30px rgba(15,59,71,.25);font-size:16px;line-height:1.45}
+.alert svg{flex:none;margin-top:2px}
+@media (max-width:600px){.alert{position:static;margin-top:16px;max-width:none}}
+
+/* 4. Valeurs : cartes empilées */
+.values{background:var(--apc-blue-light)}
+.values .head{max-width:60ch;margin-bottom:48px}
+.stack{display:grid;gap:24px}
+.vcard{position:sticky;top:calc(110px + var(--i) * 18px);background:#fff;border-radius:12px;border:1px solid rgba(51,152,179,.25);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;min-height:220px;box-shadow:0 -6px 24px rgba(15,59,71,.06)}
+.vcard .ico{width:64px;height:64px;border-radius:16px;background:var(--apc-blue-light);display:grid;place-items:center}
+.vcard h3{font-size:clamp(26px,3vw,36px);color:var(--apc-blue-deep)}
+.vcard p{margin-top:8px;max-width:56ch}
+@media (max-width:600px){.vcard{grid-template-columns:1fr}}
+
+/* 5. Secteurs : bande qui glisse avec le défilement */
+.sectors{overflow:clip;view-timeline:--sec block}
+.belt{display:flex;gap:16px;width:max-content;padding:8px var(--gut)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;border:1px solid var(--apc-grey-light);background:#fff;font-family:var(--f-title);font-weight:600;font-size:clamp(20px,2.2vw,28px);color:var(--apc-blue-deep);white-space:nowrap}
+.chip.main{background:var(--apc-blue-dark);color:#fff;border-color:var(--apc-blue-dark)}
+.chip.main small{font-family:var(--f-text);font-weight:500;font-size:15px;opacity:.95}
+
+/* 6. Équipe */
+.team .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.team .wrap{grid-template-columns:1fr}}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.face{aspect-ratio:4/5;border-radius:12px;background:var(--apc-blue-light);display:grid;place-items:center;color:var(--apc-blue-dark);font-family:var(--f-title);font-weight:700;font-size:20px}
+
+/* 7. Deux bureaux */
+.offices .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+@media (max-width:900px){.offices .wrap{grid-template-columns:1fr}}
+svg.map{width:100%;height:auto;max-height:420px}
+.map .dep{fill:var(--apc-blue-light);stroke:#fff;stroke-width:1}
+.map .dep35{fill:rgba(51,152,179,.25)}
+.map .lbl{font-family:var(--f-text);font-size:15px;fill:var(--apc-grey)}
+.map .city{fill:var(--apc-grey)}
+.map .pin path{fill:var(--apc-blue-dark)}
+.map .pin text{font-family:var(--f-title);font-weight:700;font-size:17px;fill:var(--apc-blue-deep)}
+.map .halo{fill:none;stroke:var(--apc-blue);stroke-width:1.5;opacity:.6}
+.ocard{border:1px solid var(--apc-grey-light);border-radius:12px;padding:24px;background:#fff}
+.ocard+.ocard{margin-top:16px}
+.ocard h3{color:var(--apc-blue-deep)}
+.ocard p{margin-top:6px;font-size:17px}
+
+/* 8. Promesse */
+.promise{background:var(--apc-blue-deep);color:#fff;text-align:center}
+.promise .big{font-family:var(--f-title);font-weight:700;font-size:clamp(30px,4.6vw,60px);line-height:1.15;max-width:22ch;margin-inline:auto}
+.promise .big em{font-style:normal;color:#fff;text-decoration-color:var(--apc-blue);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.promise .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.promise .btn-primary{background:#fff;color:var(--apc-blue-deep)}
+.promise .btn-primary:hover{background:var(--apc-blue-light)}
+.promise .btn-secondary{background:transparent;color:#fff;border-color:#fff}
+.promise .btn-secondary:hover{background:rgba(255,255,255,.1)}
+
+/* 9. Espace clients */
+.clients{background:var(--apc-blue);color:#fff}
+.clients h2{color:#fff}
+.clients p.l{font-size:19px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+@media (max-width:800px){.tiles{grid-template-columns:1fr}}
+.tile{background:#fff;color:var(--ink);border-radius:12px;padding:24px}
+.tile h3{color:var(--apc-blue-deep)}
+.tile p{font-size:17px;margin:6px 0 14px}
+
+footer.site{background:var(--apc-blue-deep);color:#e8f4f7;padding-block:56px;font-size:16px}
+footer.site .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+@media (max-width:800px){footer.site .wrap{grid-template-columns:1fr}}
+footer.site a{color:#fff}
+footer.site .ph{background:rgba(255,255,255,.08);color:#e8f4f7;border-color:rgba(255,255,255,.4)}
+footer.site h3{color:#fff;font-size:18px;margin-bottom:8px}
+
+/* =========================================================
+   STORY SCROLLING — 100 % CSS (scroll-driven animations)
+   Sans prise en charge ou en mouvement réduit : tout reste
+   lisible et statique. Aucun JavaScript.
+   ========================================================= */
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+
+  .progress{animation:grow linear both;animation-timeline:scroll(root block)}
+  @keyframes grow{to{transform:scaleX(1)}}
+
+  /* Héro : le contenu s'éloigne en douceur à la sortie */
+  .hero .txt{animation:hero-out linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
+  @keyframes hero-out{to{opacity:0;transform:translateY(-60px)}}
+  .hero-visual .rings{animation:spin linear both;animation-timeline:scroll(root)}
+  @keyframes spin{to{transform:rotate(120deg) scale(1.15)}}
+  .scroll-cue{animation:fadeout linear both;animation-timeline:scroll(root);animation-range:0 200px}
+  @keyframes fadeout{to{opacity:0}}
+
+  /* Apparitions génériques */
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+  @keyframes rise{from{opacity:0;transform:translateY(48px)}}
+
+  /* 1. Mot à mot */
+  .quote .w{opacity:.14;animation:lit linear both;animation-timeline:--man;
+    animation-range:contain calc(var(--i) * 9%) contain calc(var(--i) * 9% + 12%)}
+  @keyframes lit{to{opacity:1}}
+  .manifesto .after{animation:rise linear both;animation-timeline:--man;animation-range:contain 72% contain 92%}
+
+  /* 2. Parcours horizontal */
+  .track{animation:slide linear both;animation-timeline:--jr;animation-range:contain 5% contain 95%}
+  @keyframes slide{to{transform:translateX(calc(-100% + 100vw))}}
+  .journey .rail::after{animation:railgrow linear both;animation-timeline:--jr;animation-range:contain 5% contain 95%;transform:scaleX(0)}
+  @keyframes railgrow{to{transform:scaleX(1)}}
+
+  /* 3. Courbe qui se trace + alerte */
+  .chart .line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw linear both;animation-timeline:view();animation-range:entry 40% cover 55%}
+  .chart .area{animation:fadein linear both;animation-timeline:view();animation-range:cover 35% cover 55%}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fadein{from{opacity:0}}
+  .alert{animation:pop linear both;animation-timeline:view();animation-range:cover 45% cover 60%}
+  @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}}
+
+  /* 4. Cartes empilées qui reculent */
+  .vcard{animation:recede linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+  @keyframes recede{to{transform:scale(.94);filter:brightness(.97)}}
+
+  /* 5. Bande des secteurs */
+  .belt{animation:belt linear both;animation-timeline:--sec;animation-range:cover 0% cover 100%}
+  @keyframes belt{from{transform:translateX(4vw)}to{transform:translateX(calc(-100% + 90vw))}}
+
+  /* 6. Visages qui apparaissent en cascade */
+  .face{animation:face linear both;animation-timeline:view();animation-range:entry calc(var(--i) * 3%) cover calc(30% + var(--i) * 1%)}
+  @keyframes face{from{opacity:0;transform:scale(.6)}}
+
+  /* 7. Repères des bureaux */
+  .map .pin{animation:drop linear both;animation-timeline:view();animation-range:entry 60% cover 50%;transform-box:fill-box;transform-origin:50% 100%}
+  .map .pin.p2{animation-range:entry 80% cover 60%}
+  @keyframes drop{from{opacity:0;transform:translateY(-40px)}}
+  .map .halo{animation:halo linear both;animation-timeline:view();animation-range:cover 40% cover 70%;transform-box:fill-box;transform-origin:center}
+  @keyframes halo{from{transform:scale(.2);opacity:0}}
+
+  /* 8. Promesse */
+  .promise .big .part{display:inline;opacity:.15;animation:lit linear both;animation-timeline:view();animation-range:cover calc(20% + var(--i) * 10%) cover calc(30% + var(--i) * 10%)}
+}}
+
+
+/* ---------- Effets supplémentaires ---------- */
+section{position:relative}
+.ghost{position:absolute;right:0;top:-60px;font-family:var(--f-title);font-weight:800;font-size:clamp(120px,22vw,320px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(51,152,179,.28);pointer-events:none;z-index:0;user-select:none}
+.manifesto .ghost{top:-120px}
+.wrap{position:relative}.wrap>*:not(.ghost){position:relative;z-index:1}
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+.hero h1 .l{display:inline-block}
+.hero-visual{isolation:isolate}
+.hero-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,70%) 30%,rgba(51,152,179,.35),transparent 55%);z-index:-1}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  /* Titre du héro : lettres qui montent au chargement */
+  .hero h1 .l{animation:letter .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 45ms)}
+  @keyframes letter{from{opacity:0;transform:translateY(.5em) rotate(6deg)}}
+  .hero .accroche,.hero .ctas,.hero .lieux{animation:rise-t .9s cubic-bezier(.2,.8,.2,1) both .5s}
+  @keyframes rise-t{from{opacity:0;transform:translateY(24px)}}
+  .hero-visual{animation:unveil linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  @keyframes unveil{from{clip-path:inset(30% 30% 30% 30% round 200px)}to{clip-path:inset(0 0 0 0 round 12px)}}
+  .hero-visual::after{animation:glow linear both;animation-timeline:scroll(root);animation-range:0 120vh}
+  @keyframes glow{to{background-position:0 0;opacity:.2}}
+
+  /* Grands numéros de chapitre en parallaxe */
+  .ghost{animation:ghost linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes ghost{from{transform:translateY(25vh)}to{transform:translateY(-25vh)}}
+
+  /* Titres H2 : balayage de bas en haut */
+  .block h2:not(.big){animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+  @keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(30px)}to{clip-path:inset(0 0 -10% 0)}}
+
+  /* Parcours : chaque carte grandit en arrivant au centre */
+  .step{animation:stepin linear both;animation-timeline:--jr;
+    animation-range:contain calc(var(--i) * 15% - 8%) contain calc(var(--i) * 15% + 14%)}
+  @keyframes stepin{from{transform:scale(.86) rotate(-2deg);opacity:.35}to{transform:scale(1);opacity:1;border-color:#3398b3;background:rgba(51,152,179,.14)}}
+  .step .n{animation:numfly linear both;animation-timeline:--jr;animation-range:contain calc(var(--i) * 15% - 8%) contain calc(var(--i) * 15% + 14%)}
+  @keyframes numfly{from{transform:translateX(-30px);opacity:0}}
+
+  /* Compteurs du tableau de bord */
+  .cnt{--n:var(--to);counter-reset:n var(--n);font-size:0}
+  .cnt::after{content:counter(n);font-size:26px}
+  .cnt{animation:count linear both;animation-timeline:view();animation-range:entry 50% cover 50%}
+  @keyframes count{from{--n:0}to{--n:var(--to)}}
+  .dash{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  @keyframes tilt{from{transform:perspective(1000px) rotateX(18deg) rotateY(-12deg) translateY(60px);opacity:0}}
+
+  /* Valeurs : pictogramme qui pivote */
+  .vcard .ico{animation:icospin linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  @keyframes icospin{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+
+  /* Carte : l'Ille-et-Vilaine s'allume, trajet entre les bureaux */
+  .map .dep35{animation:dept linear both;animation-timeline:view();animation-range:entry 40% cover 45%}
+  @keyframes dept{from{fill:#e8f4f7}}
+  .map .route{stroke-dasharray:1;stroke-dashoffset:1;animation:draw linear both;animation-timeline:view();animation-range:cover 45% cover 65%}
+
+  /* Promesse : le fond passe du bleu nuit au bleu APC */
+  .promise{animation:bgshift linear both;animation-timeline:view();animation-range:cover 20% cover 80%}
+  @keyframes bgshift{to{background:#1f6b80}}
+
+  /* Espace clients : ouverture en cercle */
+  .clients{animation:iris linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  @keyframes iris{from{clip-path:circle(8% at 50% 60%)}to{clip-path:circle(150% at 50% 60%)}}
+  .tile{animation:rise linear both;animation-timeline:view();animation-range:entry 20% cover 35%}
+  .tile:nth-child(2){animation-range:entry 30% cover 40%}.tile:nth-child(3){animation-range:entry 40% cover 45%}
+}}
+@media (prefers-reduced-motion: reduce){.cnt{font-size:inherit}}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* Sans animation : le parcours horizontal devient une grille verticale */
+@supports not (animation-timeline: view()) {
+  .journey,.manifesto{height:auto}
+  .journey .sticky,.manifesto .sticky{position:static;height:auto;padding-block:96px}
+  .track{width:auto;flex-wrap:wrap}
+  .journey .rail{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .journey,.manifesto{height:auto}
+  .journey .sticky,.manifesto .sticky{position:static;height:auto;padding-block:96px}
+  .track{width:auto;flex-wrap:wrap}
+  .journey .rail{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="proto" role="note">Prototype de narration — les mentions <span class="ph">[À FOURNIR]</span> signalent les contenus que le cabinet doit transmettre.</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="APC Expertise Comptable, accueil"><svg class="mark" viewBox="0 0 132 52" aria-hidden="true"><path d="M2 50 L22 2 H32 L52 50 H41 L27 15 L13 50Z" fill="currentColor"/><text x="50" y="48" font-family="Montserrat,sans-serif" font-weight="700" font-size="58" fill="currentColor" letter-spacing="-2">PC</text></svg><span>Expertise Comptable</span></a>
+    <nav class="main" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#cabinet">Le cabinet</a></li>
+        <li><a href="#parcours">Nos expertises</a></li>
+        <li><a href="#equipe">L'équipe</a></li>
+        <li><a href="#bureaux">Nous contacter</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#espace-clients">Espace clients</a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="contenu">
+
+<!-- OUVERTURE (décorative) -->
+<div class="opening" aria-hidden="true"><div class="stage">
+  <svg class="giant" viewBox="0 0 132 52"><path d="M2 50 L22 2 H32 L52 50 H41 L27 15 L13 50Z" fill="currentColor"/><text x="50" y="48" font-family="Montserrat,sans-serif" font-weight="700" font-size="58" fill="currentColor" letter-spacing="-2">PC</text></svg>
+  <p class="tag">Expertise comptable · Saint-Grégoire · Dol-de-Bretagne</p>
+  <p class="hint">Faites défiler pour entrer</p>
+</div></div>
+
+<!-- HÉRO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <p class="eyebrow">Cabinet d'expertise comptable en Ille-et-Vilaine</p>
+      <h1 style="margin-top:14px" aria-label="APC Expertise Comptable">{{H1}}</h1>
+      <p class="accroche">La rigueur d'un cabinet, la proximité d'un partenaire pour la réussite de votre entreprise.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#bureaux">Nous contacter</a>
+        <a class="btn btn-secondary" href="#espace-clients">Espace clients</a>
+      </div>
+      <p class="lieux"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Saint-Grégoire · Dol-de-Bretagne</p>
+    </div>
+    <div class="hero-visual">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
+        <g fill="none" stroke="#3398b3" stroke-width="1.5">
+          <circle cx="200" cy="200" r="60" opacity=".55"/><circle cx="200" cy="200" r="100" opacity=".4" stroke-dasharray="4 10"/>
+          <circle cx="200" cy="200" r="140" opacity=".3"/><circle cx="200" cy="200" r="180" opacity=".2" stroke-dasharray="2 12"/>
+        </g>
+        <circle cx="260" cy="113" r="7" fill="#1f6b80"/><circle cx="96" cy="250" r="5" fill="#3398b3"/>
+      </svg>
+      <span class="ph">[À FOURNIR : photo de groupe de l'équipe]</span>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Faites défiler notre histoire<i></i></div>
+</section>
+
+<!-- CHAPITRE 1 -->
+<section class="manifesto" id="cabinet" aria-labelledby="t-man">
+  <div class="sticky"><div class="wrap">
+    <div class="ghost" aria-hidden="true">01</div><div class="chap-label"><span class="num">01</span><span class="eyebrow">Tout commence par une recommandation</span></div>
+    <h2 id="t-man" class="quote">{{QUOTE}}</h2>
+    <p class="after">Cabinet proactif, APC réunit une équipe experte, accueillante, rigoureuse et joignable, qui parle simplement des chiffres et des conseils. <span class="ph">[À FOURNIR : phrase complémentaire de la direction]</span></p>
+  </div></div>
+</section>
+
+<!-- CHAPITRE 2 -->
+<section class="journey" id="parcours" aria-labelledby="t-jr">
+  <div class="sticky">
+    <div class="intro">
+      <div class="chap-label"><span class="num" style="color:#fff;border-color:#fff">02</span><span class="eyebrow" style="color:#fff">Votre entreprise, étape par étape</span></div>
+      <h2 id="t-jr">À vos côtés, de la création à chaque décision.</h2>
+      <p>Six expertises, un seul interlocuteur. Elles suivent la vie de votre entreprise, pas l'organigramme d'un cabinet.</p>
+    </div>
+    <div class="track">
+      {{STEPS}}
+    </div>
+    <div class="rail" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- CHAPITRE 3 -->
+<section class="block pilot" aria-labelledby="t-pi">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="ghost" aria-hidden="true">03</div><div class="chap-label"><span class="num">03</span><span class="eyebrow">Pilotage et conseil</span></div>
+      <h2 id="t-pi">Vos chiffres éclairent vos décisions.</h2>
+      <p class="lead">Le bilan arrive une fois par an. Vos décisions, elles, se prennent chaque semaine. Nous suivons votre dossier en cours d'année et nous vous appelons quand un indicateur bouge.</p>
+      <ul>
+        <li>{{CHECK}}<span>Tableaux de bord trimestriels ou semestriels</span></li>
+        <li>{{CHECK}}<span>Coût de revient de vos heures facturables et marge par chantier</span></li>
+        <li>{{CHECK}}<span>Prévisionnel à 3 ans et rémunération du dirigeant</span></li>
+      </ul>
+    </div>
+    <figure class="dash reveal" aria-labelledby="t-dash">
+      <div class="top"><strong id="t-dash" style="font-family:var(--f-title);font-size:20px;color:var(--apc-blue-deep)">Flash mensuel</strong><span class="fict">Exemple fictif</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Chiffre d'affaires</small><strong><span class="cnt" style="--to:412">412</span> k€</strong></div>
+        <div class="kpi"><small>Marge brute</small><strong><span class="cnt" style="--to:31">31</span> %</strong></div>
+        <div class="kpi"><small>Trésorerie</small><strong><span class="cnt" style="--to:58">58</span> k€</strong></div>
+      </div>
+      <svg class="chart" viewBox="0 0 520 200" role="img" aria-label="Courbe fictive de marge mensuelle sur douze mois, comparée à l'objectif, avec une baisse en septembre.">
+        <g stroke="#f4f5f6" stroke-width="1"><line x1="0" y1="40" x2="520" y2="40"/><line x1="0" y1="90" x2="520" y2="90"/><line x1="0" y1="140" x2="520" y2="140"/></g>
+        <path class="area" d="M10,120 L55,110 L100,98 L145,104 L190,86 L235,80 L280,74 L325,82 L370,128 L415,112 L460,92 L510,78 L510,190 L10,190Z"/>
+        <path class="line2" d="M10,100 L510,72"/>
+        <path class="line" pathLength="1" d="M10,120 L55,110 L100,98 L145,104 L190,86 L235,80 L280,74 L325,82 L370,128 L415,112 L460,92 L510,78"/>
+        <circle cx="370" cy="128" r="7" fill="#fff" stroke="#0f3b47" stroke-width="3"/>
+      </svg>
+      <div class="legend"><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="#1f6b80" stroke-width="3"/></svg>Marge réelle (trait plein)</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="#565960" stroke-width="2" stroke-dasharray="6 4"/></svg>Objectif (pointillés)</span></div>
+      <div class="alert" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><strong>Septembre : marge en baisse.</strong><br>Votre interlocuteur vous appelle pour en comprendre la cause.</span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- CHAPITRE 4 -->
+<section class="block values" aria-labelledby="t-va">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="ghost" aria-hidden="true">04</div><div class="chap-label"><span class="num">04</span><span class="eyebrow">Nos engagements</span></div>
+      <h2 id="t-va">Quatre valeurs que vous pouvez vérifier.</h2>
+    </div>
+    <div class="stack">{{VALUES}}</div>
+  </div>
+</section>
+
+<!-- CHAPITRE 5 -->
+<section class="block sectors" aria-labelledby="t-se">
+  <div class="wrap reveal" style="margin-bottom:40px">
+    <div class="ghost" aria-hidden="true">05</div><div class="chap-label"><span class="num">05</span><span class="eyebrow">Les métiers que nous connaissons</span></div>
+    <h2 id="t-se">Nous parlons chantier, marge et embauche.</h2>
+  </div>
+  <ul class="belt" role="list" style="list-style:none">
+    <li class="chip main">BTP <small>notre cœur de métier</small></li>
+    <li class="chip">Commerce et artisanat</li><li class="chip">Boulangeries</li><li class="chip">Garages automobiles</li>
+    <li class="chip">Services aux entreprises</li><li class="chip">Immobilier</li><li class="chip">Créateurs et repreneurs</li>
+  </ul>
+</section>
+
+<!-- CHAPITRE 6 -->
+<section class="block team" id="equipe" aria-labelledby="t-te">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="ghost" aria-hidden="true">06</div><div class="chap-label"><span class="num">06</span><span class="eyebrow">L'équipe</span></div>
+      <h2 id="t-te">Une vingtaine de visages, et toujours un nom pour vous répondre.</h2>
+      <p style="margin-top:16px;max-width:48ch">Un cabinet à taille humaine, c'est un expert-comptable qui reste joignable et un interlocuteur dédié qui connaît votre métier.</p>
+      <p style="margin-top:16px"><span class="ph">[À FOURNIR : portraits 4:5, prénoms, fonctions et autorisations de droit à l'image]</span></p>
+      <p style="margin-top:24px"><a class="btn btn-secondary" href="#equipe">Rencontrer l'équipe</a></p>
+    </div>
+    <div class="faces" aria-hidden="true">{{FACES}}</div>
+  </div>
+</section>
+
+<!-- CHAPITRE 7 -->
+<section class="block offices" id="bureaux" aria-labelledby="t-of" style="background:var(--apc-grey-light)">
+  <div class="wrap">
+    <div>
+      <div class="ghost" aria-hidden="true">07</div><div class="chap-label reveal"><span class="num">07</span><span class="eyebrow">Deux bureaux près de chez vous</span></div>
+      <h2 id="t-of" class="reveal">Au nord de Rennes et dans le bassin malouin.</h2>
+      {{MAP}}
+    </div>
+    <div class="reveal">
+      <article class="ocard" id="bureau-saint-gregoire">
+        <h3>Bureau de Saint-Grégoire</h3>
+        <p>8 rue de Belle-Île, 35760 Saint-Grégoire <span class="ph">[À CONFIRMER]</span></p>
+        <p>Téléphone : <span class="ph">[À FOURNIR]</span></p>
+        <p>E-mail : <span class="ph">[À FOURNIR]</span></p>
+      </article>
+      <article class="ocard" id="bureau-dol-de-bretagne">
+        <h3>Bureau de Dol-de-Bretagne</h3>
+        <p><span class="ph">[N° À FOURNIR]</span> avenue de la Baie, 35120 Dol-de-Bretagne</p>
+        <p>Téléphone : 02 23 15 30 00 <span class="ph">[À CONFIRMER]</span></p>
+        <p>E-mail : <span class="ph">[À FOURNIR]</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPITRE 8 -->
+<section class="block promise" aria-labelledby="t-pr">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#fff;margin-bottom:24px">Notre promesse</p>
+    <h2 id="t-pr" class="big" style="color:#fff"><span class="part" style="--i:0">Un interlocuteur qui vous répond, </span><span class="part" style="--i:1">des comptes rendus dans les délais, </span><span class="part" style="--i:2"><em>des conseils pour décider.</em></span></h2>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#bureaux">Parlons de votre activité</a>
+      <a class="btn btn-secondary" href="#espace-clients">Je suis déjà client</a>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACE CLIENTS -->
+<section class="block clients" id="espace-clients" aria-labelledby="t-cl">
+  <div class="wrap">
+    <h2 id="t-cl">Vous êtes client ?</h2>
+    <p class="l">Accédez à vos outils en un clic.</p>
+    <div class="tiles">
+      <div class="tile"><h3>I Suite</h3><p>Consultez vos documents et échangez avec le cabinet.</p><span class="ph">[À FOURNIR : URL de connexion]</span></div>
+      <div class="tile"><h3>MEG — Mon Expert en Gestion</h3><p>Suivez votre activité, déposez vos justificatifs, gérez vos factures.</p><span class="ph">[À FOURNIR : URL de connexion]</span></div>
+      <div class="tile"><h3>SILAE</h3><p>Accédez à vos bulletins de paie et éléments variables.</p><span class="ph">[À FOURNIR : URL de connexion]</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><p class="logo" style="color:#fff"><svg class="mark" style="color:#fff" viewBox="0 0 132 52" aria-hidden="true"><path d="M2 50 L22 2 H32 L52 50 H41 L27 15 L13 50Z" fill="currentColor"/><text x="50" y="48" font-family="Montserrat,sans-serif" font-weight="700" font-size="58" fill="currentColor" letter-spacing="-2">PC</text></svg><span>Expertise Comptable</span></p>
+      <p style="margin-top:12px;max-width:44ch">La rigueur d'un cabinet, la proximité d'un partenaire pour la réussite de votre entreprise.</p>
+      <p style="margin-top:12px">Membre de l'Ordre des experts-comptables <span class="ph">[À CONFIRMER : conseil régional et n° d'inscription]</span></p></div>
+    <div><h3>Le site</h3><p><a href="#cabinet">Le cabinet</a><br><a href="#parcours">Nos expertises</a><br><a href="#equipe">L'équipe</a><br><a href="#espace-clients">Espace clients</a></p></div>
+    <div><h3>Informations</h3><p>Mentions légales<br>Confidentialité<br>Accessibilité<br>Recrutement</p></div>
+  </div>
+</footer>
+</body>
+</html>
