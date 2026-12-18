@@ -1,0 +1,4 @@
+# Temporaire : sert le prototype tant que le site Astro n'est pas fusionné.
+[build]
+  publish = "prototype"
+  command = "echo 'Prototype statique, pas de build'"
