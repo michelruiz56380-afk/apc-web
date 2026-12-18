@@ -1,0 +1,21 @@
+---
+import outils from '../../data/outils.json';
+import Ph from '../Ph.astro';
+---
+<section class="block clients" id="espace-clients" aria-labelledby="t-cl">
+  <div class="wrap">
+    <h2 id="t-cl">Vous êtes client ?</h2>
+    <p class="l">Accédez à vos outils en un clic.</p>
+    <div class="tiles">
+      {outils.map((o) => (
+        <div class="tile">
+          <h3>{o.nom}</h3>
+          <p>{o.description}</p>
+          {o.url.startsWith('http')
+            ? <a class="btn btn-primary" href={o.url} target="_blank" rel="noopener noreferrer">Se connecter<span class="visually-hidden"> à {o.nom} (nouvelle fenêtre)</span></a>
+            : <Ph value="[À FOURNIR : URL de connexion]" />}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

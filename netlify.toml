@@ -1,4 +1,34 @@
-# Temporaire : sert le prototype tant que le site Astro n'est pas fusionné.
 [build]
-  publish = "prototype"
-  command = "echo 'Prototype statique, pas de build'"
+  command = "npm run build && npm run check:all"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Anciennes URL du site (§8.6)
+[[redirects]]
+  from = "/pilotage-dentreprise/"
+  to = "/expertises/pilotage-conseil/"
+  status = 301
+[[redirects]]
+  from = "/creation-dentreprise/"
+  to = "/expertises/creation-reprise/"
+  status = 301
+[[redirects]]
+  from = "/social-rh/"
+  to = "/expertises/social-paie-rh/"
+  status = 301
+[[redirects]]
+  from = "/contact/"
+  to = "/nous-contacter/"
+  status = 301
+
+# En-têtes de sécurité (§8.7)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=()"

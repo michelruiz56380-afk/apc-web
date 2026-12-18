@@ -1,0 +1,37 @@
+---
+/**
+ * Carte de la Bretagne, SVG statique généré au build (aucun service tiers).
+ * Contours : gregoiredavid/france-geojson (licence ouverte Etalab 2.0), projetés
+ * par scripts/build-map.py dans src/data/bretagne.json.
+ */
+import map from '../data/bretagne.json';
+const f = (n: number) => n.toFixed(1);
+const [sx, sy] = map.pts.sg;
+const [dx, dy] = map.pts.dol;
+const [rx, ry] = map.pts.rennes;
+const [mx, my] = map.pts.stmalo;
+const pins = [
+  { cls: 'p1', x: sx, y: sy, name: 'Saint-Grégoire', anchor: 'bureau-saint-gregoire' },
+  { cls: 'p2', x: dx, y: dy, name: 'Dol-de-Bretagne', anchor: 'bureau-dol-de-bretagne' },
+];
+const names = map.names as Record<string, string>;
+const labels = map.labels as Record<string, number[]>;
+---
+<svg class="map reveal" viewBox={`-10 -10 ${map.W + 20} ${map.H + 20}`} role="img" aria-labelledby="map-t">
+  <title id="map-t">Carte de la Bretagne : les bureaux APC de Saint-Grégoire et de Dol-de-Bretagne, en Ille-et-Vilaine.</title>
+  {map.paths.map(([code, d]) => <path class={code === '35' ? 'dep dep35' : 'dep'} d={d} />)}
+  {Object.entries(labels).map(([code, [x, y]]) => <text class="lbl" x={Math.round(x)} y={Math.round(y)} text-anchor="middle">{names[code]}</text>)}
+  <circle class="city" cx={f(rx)} cy={f(ry)} r="3.5" /><text class="lbl" x={Math.round(rx - 10)} y={Math.round(ry + 20)} text-anchor="end">Rennes</text>
+  <circle class="city" cx={f(mx)} cy={f(my)} r="3.5" /><text class="lbl" x={Math.round(mx - 10)} y={Math.round(my - 8)} text-anchor="end">Saint-Malo</text>
+  <path class="route" pathLength="1" d={`M${f(sx)},${f(sy - 26)} Q${f(sx - 60)},${f((sy + dy) / 2)} ${f(dx)},${f(dy - 26)}`} fill="none" stroke="#1f6b80" stroke-width="2" stroke-dasharray="1" stroke-linecap="round" />
+  {pins.map((p) => (
+    <>
+      <circle class="halo" cx={f(p.x)} cy={f(p.y)} r="34" />
+      <a href={`#${p.anchor}`} class={`pin ${p.cls}`} aria-label={`Bureau de ${p.name}`}>
+        <path d={`M${f(p.x)},${f(p.y)} c-9,-12 -14,-19 -14,-26 a14,14 0 1 1 28,0 c0,7 -5,14 -14,26z`} />
+        <circle cx={f(p.x)} cy={f(p.y - 26)} r="5" fill="#fff" />
+        <text x={Math.round(p.x + 20)} y={Math.round(p.y - 18)}>{p.name}</text>
+      </a>
+    </>
+  ))}
+</svg>

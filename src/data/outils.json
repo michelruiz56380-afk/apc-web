@@ -1,0 +1,5 @@
+[
+  { "id": "isuite", "nom": "I Suite", "description": "Consultez vos documents et échangez avec le cabinet.", "url": "[À FOURNIR]", "logo": null },
+  { "id": "meg", "nom": "MEG — Mon Expert en Gestion", "description": "Suivez votre activité, déposez vos justificatifs, gérez vos factures.", "url": "[À FOURNIR]", "logo": null },
+  { "id": "silae", "nom": "SILAE", "description": "Accédez à vos bulletins de paie et éléments variables.", "url": "[À FOURNIR]", "logo": null }
+]

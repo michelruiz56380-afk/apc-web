@@ -1,0 +1,8 @@
+[
+  { "slug": "creation-reprise", "etape": "Créer ou reprendre", "titre": "Création et reprise", "phrase": "Prévisionnel, choix du statut, formalités, financement, puis un accompagnement pendant la première année." },
+  { "slug": "comptabilite-fiscalite", "etape": "Tenir vos comptes", "titre": "Comptabilité et fiscalité", "phrase": "Vos comptes à jour, dans les délais, sans vous déranger inutilement." },
+  { "slug": "social-paie-rh", "etape": "Embaucher et payer", "titre": "Social, paie et RH", "phrase": "Bulletins, DSN, contrats et procédures, sur une trentaine de conventions collectives." },
+  { "slug": "pilotage-conseil", "etape": "Piloter", "titre": "Pilotage et conseil", "phrase": "Tableaux de bord, coût de revient, marge : vos chiffres éclairent vos décisions." },
+  { "slug": "juridique", "etape": "Sécuriser", "titre": "Juridique", "phrase": "Approbation des comptes, modification des statuts, transfert de siège : vos obligations tenues." },
+  { "slug": "commissariat-aux-comptes", "etape": "Certifier", "titre": "Commissariat aux comptes", "phrase": "Une mission légale menée avec indépendance et rigueur." }
+]

@@ -1,11 +1,29 @@
 {
   "name": "apc-web",
   "private": true,
-  "description": "Site APC Expertise Comptable — prototype story scrolling",
+  "type": "module",
+  "description": "Site APC Expertise Comptable — story scrolling (Astro, sortie statique)",
+  "engines": { "node": ">=22.12" },
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:audit": "node scripts/check-audit.mjs",
+    "check:forms": "node scripts/check-forms.mjs",
+    "check:ratings": "node scripts/check-ratings.mjs",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:colors": "node scripts/check-colors.mjs",
+    "check:all": "npm run check:audit && npm run check:forms && npm run check:ratings && npm run check:colors && npm run check:placeholders",
     "build:proto": "python3 -I prototype/scripts/build.py"
   },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.2"
+  },
   "devDependencies": {
-    "@fontsource/montserrat": "^5.3.1"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "typescript": "^5.9.3"
   }
 }

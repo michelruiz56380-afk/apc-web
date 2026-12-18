@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import nav from '../data/navigation.json';
+---
+<header class="site">
+  <div class="wrap">
+    <Logo />
+    <nav class="main" aria-label="Navigation principale">
+      <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-primary" href="/#espace-clients">Espace clients</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
+        <span class="i-open"><Icon name="menu" /></span><span class="i-close"><Icon name="x" /></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="menu-mobile" class="mobile" aria-label="Navigation mobile" hidden>
+    <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<style>
+  .head-actions { display: flex; align-items: center; gap: 8px; }
+  .burger { display: none; width: 48px; height: 48px; border: 0; border-radius: 999px; background: var(--apc-blue-light); color: var(--apc-blue-deep); cursor: pointer; place-items: center; }
+  .burger .i-close { display: none; }
+  .burger[aria-expanded='true'] .i-open { display: none; }
+  .burger[aria-expanded='true'] .i-close { display: inline; }
+  .mobile { border-top: 1px solid var(--apc-grey-light); background: #fff; }
+  .mobile ul { list-style: none; padding: 8px var(--gut) 16px; }
+  .mobile a { display: block; padding: 14px 0; font-weight: 600; color: var(--apc-blue-deep); text-decoration: none; border-bottom: 1px solid var(--apc-grey-light); }
+  @media (max-width: 900px) { .burger { display: grid; } }
+  @media (min-width: 901px) { .mobile { display: none; } }
+</style>
+
+<script>
+  // Menu mobile : aria-expanded, fermeture avec Échap, focus gardé dans le menu.
+  const btn = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('menu-mobile');
+  if (btn && menu) {
+    const links = () => Array.from(menu.querySelectorAll<HTMLAnchorElement>('a'));
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      if (open) links()[0]?.focus();
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { set(false); btn.focus(); }
+      if (e.key === 'Tab') {
+        const items: HTMLElement[] = [btn, ...links()];
+        const i = items.indexOf(document.activeElement as HTMLElement);
+        const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+        e.preventDefault();
+        items[next].focus();
+      }
+    });
+  }
+</script>

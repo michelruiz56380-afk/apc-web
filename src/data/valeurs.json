@@ -1,0 +1,6 @@
+[
+  { "nom": "Proximité", "icone": "map-pin", "texte": "Un interlocuteur dédié, nommé, joignable. Deux bureaux, et un expert-comptable qui reste disponible." },
+  { "nom": "Rigueur", "icone": "check", "texte": "Des délais tenus, des comptes fiables, une veille fiscale et sociale permanente." },
+  { "nom": "Réactivité", "icone": "timer", "texte": "Nous répondons vite et clairement, et nous vous alertons quand votre trésorerie, votre chiffre d'affaires ou vos impayés bougent." },
+  { "nom": "Écoute", "icone": "message", "texte": "Le premier rendez-vous part de votre projet. Nous parlons simplement, sans jargon, et chaque chiffre est relié à une décision." }
+]

@@ -2,7 +2,21 @@
 
 Site vitrine du cabinet APC Expertise Comptable (Saint-Grégoire et Dol-de-Bretagne), conçu en story scrolling.
 
-## État actuel : prototype de la page d'accueil
+## Le site (Astro)
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+npm run build        # génère dist/
+npm run check:all    # contrôles du cahier des charges (R1, R3, R4, R5, contenus à fournir)
+```
+
+- Contenus modifiables sans développement : `src/data/*.json` (accroche, bureaux, outils de l'espace clients, expertises, valeurs).
+- Accueil en story scrolling : `src/pages/index.astro` et `src/components/home/`, styles dans `src/styles/story.css`.
+- Hébergement Netlify : `netlify.toml` (build, en-têtes de sécurité, redirections des anciennes URL).
+- `APC_STRICT=1` fait échouer le build tant qu'il reste des contenus `[À FOURNIR]` : à activer pour la vraie mise en production.
+
+## Prototype d'origine
 
 `prototype/index.html` est une page autonome (polices et carte intégrées). Ouvrez-la dans un navigateur et faites défiler.
 
@@ -18,8 +32,8 @@ npm install
 npm run build:proto   # écrit prototype/index.html depuis prototype/src/template.html
 ```
 
-`prototype/scripts/build-map.py` régénère `prototype/data/bretagne.json` à partir des contours open data des départements (gregoiredavid/france-geojson, licence Etalab 2.0).
+`scripts/build-map.py` régénère la carte (`src/data/bretagne.json`) à partir des contours open data des départements (gregoiredavid/france-geojson, licence Etalab 2.0).
 
 ## Étapes suivantes
 
-Passage au projet Astro décrit dans le cahier des charges (lot 1 : socle, tokens, en-tête, pied de page, scripts de contrôle), en reprenant les animations du prototype.
+Lot 2 (schémas de contenus équipe, témoignages, expertises), lot 3 (carte), puis pages Contact, Espace clients et Le cabinet.

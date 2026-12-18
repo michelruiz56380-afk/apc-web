@@ -1,0 +1,28 @@
+[
+  {
+    "id": "saint-gregoire",
+    "nom": "Bureau de Saint-Grégoire",
+    "adresse": "8 rue de Belle-Île",
+    "codePostal": "35760",
+    "ville": "Saint-Grégoire",
+    "telephone": "[À FOURNIR]",
+    "email": "[À FOURNIR]",
+    "horaires": "[À CONFIRMER] Du lundi au vendredi, 9 h-12 h et 14 h-17 h",
+    "lat": 48.151,
+    "lng": -1.685,
+    "aConfirmer": true
+  },
+  {
+    "id": "dol-de-bretagne",
+    "nom": "Bureau de Dol-de-Bretagne",
+    "adresse": "[N° À FOURNIR] avenue de la Baie",
+    "codePostal": "35120",
+    "ville": "Dol-de-Bretagne",
+    "telephone": "[À CONFIRMER] 02 23 15 30 00",
+    "email": "[À FOURNIR]",
+    "horaires": "[À CONFIRMER] Du lundi au vendredi, 9 h-12 h et 14 h-17 h",
+    "lat": 48.549,
+    "lng": -1.751,
+    "aConfirmer": true
+  }
+]

@@ -1,0 +1,23 @@
+---
+import steps from '../../data/expertises.json';
+---
+<section class="journey" id="parcours" aria-labelledby="t-jr">
+  <div class="sticky">
+    <div class="intro">
+      <div class="chap-label"><span class="num" style="color:#fff;border-color:#fff">02</span><span class="eyebrow" style="color:#fff">Votre entreprise, étape par étape</span></div>
+      <h2 id="t-jr">À vos côtés, de la création à chaque décision.</h2>
+      <p>Six expertises, un seul interlocuteur. Elles suivent la vie de votre entreprise, pas l'organigramme d'un cabinet.</p>
+    </div>
+    <div class="track">
+      {steps.map((s, i) => (
+        <article class="step" style={`--i:${i}`}>
+          <div class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <h3>{s.etape}</h3>
+          <p>{s.phrase}</p>
+          <span class="tag">{s.titre}</span>
+        </article>
+      ))}
+    </div>
+    <div class="rail" aria-hidden="true"></div>
+  </div>
+</section>

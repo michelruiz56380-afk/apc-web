@@ -1,0 +1,19 @@
+{
+  "nom": "APC Expertise Comptable",
+  "accroche": "La rigueur d'un cabinet, la proximité d'un partenaire pour la réussite de votre entreprise.",
+  "citationPresentation": "Nos meilleurs clients nous viennent de nos clients.",
+  "textePresentation": "Cabinet proactif, APC réunit une équipe experte, accueillante, rigoureuse et joignable, qui parle simplement des chiffres et des conseils.",
+  "phraseComplementaire": "[À FOURNIR : phrase complémentaire de la direction]",
+  "promesse": ["Un interlocuteur qui vous répond, ", "des comptes rendus dans les délais, ", "des conseils pour décider."],
+  "emailContact": "[À FOURNIR]",
+  "emailRecrutement": "[À FOURNIR]",
+  "ordre": "[À CONFIRMER : conseil régional et n° d'inscription]",
+  "reseaux": { "linkedin": "[À FOURNIR]" },
+  "chiffresCles": [
+    { "valeur": "≈ 20", "libelle": "collaborateurs", "visible": true },
+    { "valeur": "2", "libelle": "bureaux en Ille-et-Vilaine", "visible": true },
+    { "valeur": "[ANNÉE À CONFIRMER]", "libelle": "année de création", "visible": false },
+    { "valeur": "[À FOURNIR]", "libelle": "entreprises accompagnées", "visible": false }
+  ],
+  "histoire": []
+}

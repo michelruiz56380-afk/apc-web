@@ -1,0 +1,31 @@
+---
+import site from '../../data/site.json';
+import Ph from '../Ph.astro';
+let start = 0;
+const words = site.nom.split(' ').map((word) => { const w = { word, start }; start += word.length; return w; });
+---
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <p class="eyebrow">Cabinet d'expertise comptable en Ille-et-Vilaine</p>
+      <h1 style="margin-top:14px" aria-label={site.nom}>{words.map((w, wi) => (<><span aria-hidden="true" style={`white-space:nowrap${wi === 0 ? ";color:var(--apc-blue)" : ""}`}>{[...w.word].map((c, k) => <span class="l" style={`--i:${w.start + k}`}>{c}</span>)}</span>{wi < words.length - 1 ? " " : ""}</>))}</h1>
+      <p class="accroche">{site.accroche}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#bureaux">Nous contacter</a>
+        <a class="btn btn-secondary" href="#espace-clients">Espace clients</a>
+      </div>
+      <p class="lieux"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Saint-Grégoire · Dol-de-Bretagne</p>
+    </div>
+    <div class="hero-visual">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
+        <g fill="none" stroke="#3398b3" stroke-width="1.5">
+          <circle cx="200" cy="200" r="60" opacity=".55"/><circle cx="200" cy="200" r="100" opacity=".4" stroke-dasharray="4 10"/>
+          <circle cx="200" cy="200" r="140" opacity=".3"/><circle cx="200" cy="200" r="180" opacity=".2" stroke-dasharray="2 12"/>
+        </g>
+        <circle cx="260" cy="113" r="7" fill="#1f6b80"/><circle cx="96" cy="250" r="5" fill="#3398b3"/>
+      </svg>
+      <Ph value="[À FOURNIR : photo de groupe de l'équipe]" />
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Faites défiler notre histoire<i></i></div>
+</section>
